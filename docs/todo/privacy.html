@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy Policy — TaskGraph</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #4f46e5;
+        --code-bg: #f1f5f9;
+        --warn-bg: #fffbeb;
+        --warn-border: #fde68a;
+        --warn-text: #78350f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617;
+          --card: #0f172a;
+          --border: #1e293b;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --accent: #818cf8;
+          --code-bg: #1e293b;
+          --warn-bg: #451a03;
+          --warn-border: #92400e;
+          --warn-text: #fde68a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 2rem 1rem 4rem;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.75rem;
+        line-height: 1.25;
+      }
+      h2 {
+        margin-top: 2rem;
+        font-size: 1.15rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.35rem;
+      }
+      p,
+      li {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      code {
+        background: var(--code-bg);
+        padding: 0.12rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.875em;
+        color: var(--text);
+      }
+      a {
+        color: var(--accent);
+      }
+      .meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+      .callout {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        font-size: 0.9rem;
+        margin: 1rem 0;
+      }
+      .callout p {
+        color: var(--warn-text);
+        margin: 0;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+        text-decoration: none;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">&larr; Back to TaskGraph</a>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: [YYYY-MM-DD] &middot; TaskGraph (local-first hierarchical todo app)</p>
+
+      <div class="callout">
+        <p>
+          <strong>Pre-release notice:</strong> Replace the bracketed placeholders below
+          (<code>[Your Name]</code>, <code>[your-email@example.com]</code>,
+          <code>[Hosting Provider]</code>, and optional Imprint details) before publishing this app
+          or submitting your Google OAuth Consent Screen.
+        </p>
+      </div>
+
+      <h2>1. Data Controller</h2>
+      <p>
+        The operator responsible for processing personal data in connection with this application
+        (GDPR Art. 4(7)) is:
+      </p>
+      <ul>
+        <li><strong>Name / Organization:</strong> [Your Name / Organization]</li>
+        <li><strong>Email:</strong> <a href="mailto:[your-email@example.com]">[your-email@example.com]</a></li>
+        <li><strong>Address / Legal Notice (Imprint):</strong> [Optional — required in some jurisdictions such as Germany (DDG &sect; 5) or Austria (ECG &sect; 5)]</li>
+      </ul>
+
+      <h2>2. Zero Operator Backend</h2>
+      <p>
+        TaskGraph is a static, offline-first Progressive Web App (PWA). There is no operator-run
+        backend server or database. Your tasks, notes, priorities, and due dates are stored locally
+        in your browser and are never transmitted to the operator.
+      </p>
+
+      <h2>3. Data Processed, Purposes, and Legal Bases (GDPR Art. 6)</h2>
+      <ul>
+        <li>
+          <strong>Static hosting access logs:</strong> When you load this site, our hosting provider
+          (<code>[Hosting Provider, e.g., GitHub Pages / GitHub Inc., USA]</code>) automatically
+          processes technical request data such as your IP address, timestamp, requested URL, and
+          browser user agent to deliver the app securely and prevent abuse. Legal basis: GDPR Art.
+          6(1)(f) (legitimate interest in reliable and secure hosting).
+        </li>
+        <li>
+          <strong>Local browser storage:</strong> TaskGraph stores your tasks and settings in
+          <code>IndexedDB</code> (<code>taskgraph-db</code>) and your theme preference in
+          <code>localStorage</code> (<code>taskgraph-theme</code>). This storage is unencrypted on
+          your device and strictly necessary to provide the app you requested (ePrivacy Directive
+          Art. 5(3) exemption). No tracking cookies are set.
+        </li>
+        <li>
+          <strong>Analytics:</strong> No usage analytics or telemetry are collected or transmitted
+          in v1.
+        </li>
+        <li>
+          <strong>Optional Google Drive Sync:</strong> Only if you explicitly click
+          <strong>Connect Google</strong> or <strong>Sync Now</strong> does the app load Google
+          Identity Services (<code>https://accounts.google.com/gsi/client</code>) and communicate
+          directly from your browser with Google LLC using the non-sensitive
+          <code>https://www.googleapis.com/auth/drive.appdata</code> scope to read and write
+          <code>db.json</code> in your hidden Google Drive app data folder. OAuth access tokens are
+          kept strictly in memory (never written to <code>localStorage</code> or
+          <code>IndexedDB</code>). Legal basis: GDPR Art. 6(1)(a) (consent) and Art. 6(1)(b)
+          (user-requested synchronization).
+        </li>
+      </ul>
+
+      <h2>4. Google API Services User Data Policy (Limited Use)</h2>
+      <p>
+        TaskGraph&rsquo;s use and transfer to any other app of information received from Google APIs
+        will adhere to the
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Google API Services User Data Policy</a
+        >, including the Limited Use requirements. TaskGraph accesses only its own hidden
+        <code>appDataFolder</code> file (<code>db.json</code>) solely to synchronize your tasks
+        across your devices. Data is never sold, shared with advertisers, or sent to the operator.
+      </p>
+
+      <h2>5. Recipients &amp; International Transfers</h2>
+      <p>
+        Depending on how you use TaskGraph, data may be processed in the United States by:
+      </p>
+      <ul>
+        <li>
+          <strong>Hosting Provider:</strong> [Hosting Provider, e.g., GitHub Inc., USA] (static
+          site delivery and access logs).
+        </li>
+        <li>
+          <strong>Google LLC (USA):</strong> Only if you explicitly initiate Google Drive Sync.
+        </li>
+      </ul>
+      <p>
+        Transfers to US-based providers rely on applicable safeguards such as the EU&ndash;US Data
+        Privacy Framework (DPF) or Standard Contractual Clauses (SCCs).
+      </p>
+
+      <h2>6. Retention &amp; How to Delete Your Data</h2>
+      <ul>
+        <li>
+          <strong>Local data:</strong> Remains in your browser until you use
+          <strong>Clear all tasks</strong> in Settings or clear site data in your browser settings.
+          On shared computers, be sure to clear all tasks when finished.
+        </li>
+        <li>
+          <strong>Google Drive data:</strong> Clicking <strong>Disconnect</strong> revokes the
+          in-memory access token in the current session, but does not delete local tasks or the
+          remote <code>db.json</code>. You can revoke TaskGraph&rsquo;s access at any time in your
+          Google Account security settings (<em>Third-party apps &amp; services</em>) and remove
+          hidden app data in Google Drive Settings &rarr; <em>Manage apps</em>.
+        </li>
+      </ul>
+
+      <h2>7. Your Rights (GDPR Arts. 15&ndash;22)</h2>
+      <p>
+        Where applicable under the GDPR, you have the right to access, rectify, erase, restrict
+        processing of, or port your personal data, to object to processing based on legitimate
+        interests, and to withdraw consent at any time without affecting prior lawful processing.
+        Because TaskGraph stores no task data on operator servers, you can export or delete your
+        tasks directly inside the app via <strong>Export db.json</strong> and
+        <strong>Clear all tasks</strong>.
+      </p>
+      <p>
+        You also have the right to lodge a complaint with a data protection supervisory authority
+        in your country of residence.
+      </p>
+    </main>
+  </body>
+</html>
