@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Terms of Service — Taskigrafo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #4f46e5;
+        --code-bg: #f1f5f9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617;
+          --card: #0f172a;
+          --border: #1e293b;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --accent: #818cf8;
+          --code-bg: #1e293b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 2rem 1rem 4rem;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.75rem;
+        line-height: 1.25;
+      }
+      h2 {
+        margin-top: 2rem;
+        font-size: 1.15rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.35rem;
+      }
+      p,
+      li {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      code {
+        background: var(--code-bg);
+        padding: 0.12rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.875em;
+        color: var(--text);
+      }
+      a {
+        color: var(--accent);
+      }
+      .meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+        text-decoration: none;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">&larr; Back to Taskigrafo</a>
+      <h1>Terms of Service</h1>
+      <p class="meta">Last updated: 2026-12-31 &middot; Taskigrafo (local-first hierarchical todo app)</p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using Taskigrafo (the &ldquo;App&rdquo;), you agree to these Terms of
+        Service. If you do not agree, please do not use the App.
+      </p>
+
+      <h2>2. Free &amp; Open-Source Software</h2>
+      <p>
+        Taskigrafo is a free, open-source, client-side Progressive Web App provided by Rafael Frank.
+        The source code is licensed under the
+        <a
+          href="https://github.com/frankra/todo/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Apache License 2.0</a
+        >. You are free to inspect, fork, or self-host the App in accordance with that license and
+        the accompanying <code>NOTICE</code> file.
+      </p>
+
+      <h2>3. Your Data &amp; Responsibilities</h2>
+      <ul>
+        <li>
+          <strong>You own your data:</strong> Taskigrafo runs locally in your browser with no
+          operator-run backend server or database. You retain full ownership and control over all
+          tasks, notes, and backups you create.
+        </li>
+        <li>
+          <strong>Backups &amp; local storage:</strong> Browser storage (<code>IndexedDB</code> and
+          <code>localStorage</code>) can be cleared by your browser, operating system, or privacy
+          tools. You are responsible for maintaining your own backups (for example, via
+          <strong>Export db.json</strong> or optional Google Drive Sync).
+        </li>
+        <li>
+          <strong>Shared devices:</strong> Local task data is stored unencrypted in your browser. On
+          shared or public computers, you are responsible for clearing local tasks and disconnecting
+          Google Drive when finished.
+        </li>
+      </ul>
+
+      <h2>4. Optional Google Drive Sync</h2>
+      <p>
+        If you choose to enable Google Drive Sync, you authorize Taskigrafo to access only its own
+        hidden application data folder (<code>drive.appdata</code>) and basic Google Drive account
+        identity to synchronize your <code>db.json</code> file across your devices. Your use of
+        Google Drive is also governed by Google&rsquo;s own Terms of Service and Privacy Policy. We
+        are not responsible for Google API outages, quota limits, or changes to Google&rsquo;s
+        services.
+      </p>
+
+      <h2>5. Privacy</h2>
+      <p>
+        Please review our <a href="./privacy.html">Privacy Policy</a> to understand how local
+        storage, static hosting logs, and optional Google Drive synchronization work.
+      </p>
+
+      <h2>6. Disclaimer of Warranties (&ldquo;As Is&rdquo;)</h2>
+      <p>
+        The App is provided on an <strong>&ldquo;AS IS&rdquo;</strong> and
+        <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis, without warranties of any kind, whether
+        express or implied, including but not limited to implied warranties of merchantability,
+        fitness for a particular purpose, availability, or non-infringement. We do not guarantee
+        that the App will be uninterrupted, error-free, or free from data loss or sync conflicts.
+      </p>
+
+      <h2>7. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, the operator and contributors shall not
+        be liable for any indirect, incidental, special, consequential, or punitive damages, or any
+        loss of data, profits, or productivity arising out of or related to your use of (or
+        inability to use) the App. Nothing in these Terms limits liability where such limitation is
+        prohibited by mandatory law (such as intent or gross negligence).
+      </p>
+
+      <h2>8. Changes &amp; Availability</h2>
+      <p>
+        We may update, modify, or discontinue the hosted version of the App or update these Terms at
+        any time. Because Taskigrafo is open-source, you can always export your data via
+        <code>db.json</code> or self-host your own copy.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        Questions about these Terms can be sent to
+        <a href="mailto:rafael.h.frank@gmail.com">rafael.h.frank@gmail.com</a>.
+      </p>
+    </main>
+  </body>
+</html>
