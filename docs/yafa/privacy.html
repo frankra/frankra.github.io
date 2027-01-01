@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy Policy — YAFA</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #4f46e5;
+        --code-bg: #f1f5f9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617;
+          --card: #0f172a;
+          --border: #1e293b;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --accent: #818cf8;
+          --code-bg: #1e293b;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 2rem 1rem 4rem;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+      }
+      h1 { margin-top: 0; font-size: 1.75rem; line-height: 1.25; }
+      h2 { margin-top: 2rem; font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+      p, li { color: var(--muted); font-size: 0.95rem; }
+      code { background: var(--code-bg); padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.875em; color: var(--text); }
+      a { color: var(--accent); }
+      .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">&larr; Back to YAFA</a></p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">YAFA — Yet Another Fitness App</p>
+
+      <h2>1. Local-First Storage</h2>
+      <p>
+        YAFA runs entirely in your browser. Your training schedule, workout templates, logged weights,
+        reps, comments, and custom exercises are stored locally in this browser's IndexedDB. YAFA has
+        no backend server and never receives your workout data.
+      </p>
+
+      <h2>2. Optional Google Drive Sync</h2>
+      <p>
+        If you choose to sign in with Google, YAFA requests only the non-sensitive
+        <code>https://www.googleapis.com/auth/drive.appdata</code> scope. This grants access solely
+        to a hidden, app-specific folder in your personal Google Drive where YAFA stores a single
+        <code>db.json</code> backup file. YAFA cannot see or access any other files in your Drive.
+      </p>
+      <p>
+        While signed in, YAFA caches your short-lived (~1 hour) OAuth access token and Google display
+        name, email, and avatar URL locally in IndexedDB so your session survives page reloads.
+        Disconnecting clears these immediately.
+      </p>
+
+      <h2>3. Optional Gemini AI Coach (BYOK — Opt-In)</h2>
+      <p>
+        YAFA includes an optional AI Coach powered by Google's Gemini API. It is <strong>disabled by
+        default</strong> and only activates if you explicitly opt in and provide your own Google AI
+        Studio API key (GDPR legal basis: your explicit consent under Art. 6(1)(a) GDPR, which you
+        may withdraw at any time in <strong>Settings &rarr; AI Coach</strong>).
+      </p>
+      <ul>
+        <li>
+          <strong>Direct Browser-to-Google Requests:</strong> When you send a chat message in AI
+          Coach, your browser communicates directly with Google LLC's Gemini API
+          (<code>generativelanguage.googleapis.com</code>) using your own API key. YAFA's publisher
+          never sees your API key, prompts, or responses.
+        </li>
+        <li>
+          <strong>Data Transmitted to Google Gemini:</strong> Each chat request sends your chat
+          message, your active exercise list, your configured weight unit, and—<em>if enabled</em> in
+          Settings (on by default when AI Coach is enabled)—a summary of your last 30 days of workout
+          logs, templates, partial-set notes, and skipped-day reasons (which may include health or
+          soreness notes you typed). You can turn off <strong>Share recent workout history with
+          Gemini</strong> in Settings at any time to chat without sending any workout history.
+        </li>
+        <li>
+          <strong>Encrypted Local Key Storage:</strong> Your Gemini API key is encrypted at rest in
+          this browser's IndexedDB using the Web Crypto API (AES-GCM 256-bit with a non-extractable
+          <code>CryptoKey</code>). It is never synced to Google Drive <code>db.json</code> and never
+          included in local JSON backup exports. Note that because YAFA is a client-side web app
+          without a separate master passphrase, you should still remove your key on shared devices.
+        </li>
+        <li>
+          <strong>Local Chat Retention:</strong> AI Coach conversations are saved locally in this
+          browser's IndexedDB so they survive page reloads and are automatically pruned after your
+          configured retention period (default 30 days, configurable in <strong>Settings &rarr; AI
+          Coach</strong>). They are never synced to Google Drive <code>db.json</code>.
+        </li>
+        <li>
+          <strong>Third-Party Processing:</strong> Prompts sent to Google's Gemini API are governed
+          by Google's API Terms of Service and Privacy Policy (including whether your Google AI
+          Studio key is on the free or paid tier).
+        </li>
+      </ul>
+
+      <h2>4. Anonymous Pageview Counts (GoatCounter)</h2>
+      <p>
+        YAFA uses <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>
+        for strictly anonymous, cookieless pageview and PWA install/launch counts. GoatCounter does
+        not use cookies, does not track you across sites, and never receives any workout data,
+        notes, or Google account information.
+      </p>
+
+      <h2>5. Data Deletion, Portability &amp; GDPR Rights</h2>
+      <p>
+        Because YAFA has no backend server and stores all data locally in your browser (and
+        optionally in your own Google Drive), you have direct control over access, rectification,
+        portability, and erasure at any time via <strong>Settings &rarr; Backup &amp; Privacy</strong>,
+        <strong>Settings &rarr; AI Coach</strong> (remove API key / disable history sharing), and
+        <strong>Settings &rarr; Danger Zone</strong> (clear local data / delete Google Drive
+        <code>db.json</code>).
+      </p>
+    </main>
+  </body>
+</html>
