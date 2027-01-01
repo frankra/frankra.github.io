@@ -90,7 +90,7 @@
     <main>
       <a class="back" href="./">&larr; Back to Taskigrafo</a>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 2026-12-31 &middot; Taskigrafo (local-first hierarchical todo app)</p>
+      <p class="meta">Last updated: 2027-01-01 &middot; Taskigrafo (local-first hierarchical todo app)</p>
 
       <h2>1. Data Controller</h2>
       <p>
@@ -145,33 +145,45 @@
           individuals).
         </li>
         <li>
-          <strong>Optional Google Drive Sync &amp; Linked Account Display:</strong> Only if you
-          explicitly click <strong>Sign in with Google</strong>, <strong>Connect Google</strong>, or
-          <strong>Sync Now</strong> does the app load Google Identity Services
-          (<code>https://accounts.google.com/gsi/client</code>) and communicate directly from your
-          browser with Google LLC using the non-sensitive
-          <code>https://www.googleapis.com/auth/drive.appdata</code> scope. Specifically, the app:
+          <strong>Optional Google Drive Sync, Shared Lists &amp; Linked Account Display:</strong>
+          Only if you explicitly click <strong>Sign in with Google</strong>,
+          <strong>Connect Google</strong>, <strong>Sync Now</strong>, or create/join a shared list
+          does the app load Google Identity Services
+          (<code>https://accounts.google.com/gsi/client</code>) — and, when joining a shared list,
+          the Google Picker API (<code>https://apis.google.com/js/api.js</code>) — to communicate
+          directly from your browser with Google LLC using non-sensitive scopes:
+          <code>https://www.googleapis.com/auth/drive.appdata</code> (for private personal lists)
+          and, incrementally only when you create or join a shared list,
+          <code>https://www.googleapis.com/auth/drive.file</code> (strictly limited to shared list
+          files created by or explicitly selected in Taskigrafo). Specifically, the app:
           <ul>
             <li>
-              Reads and writes <code>db.json</code> in your hidden Google Drive
-              <code>appDataFolder</code> to synchronize your tasks across devices.
+              Reads and writes segregated JSON files (<code>db.json</code> and
+              <code>list-*.json</code>) in your hidden Google Drive <code>appDataFolder</code> for
+              personal lists, and in a <code>Taskigrafo</code> folder in Google Drive for optional
+              shared lists.
             </li>
             <li>
               Fetches your Google display name, email address, and profile photo URL via
               <code>drive/v3/about</code> solely to show which Google account is linked and to
-              prevent accidentally syncing tasks into the wrong Google account. These fields are
-              stored locally in your browser&rsquo;s <code>IndexedDB</code> (cleared when you click
-              <strong>Disconnect</strong>), and your profile image is loaded directly from
+              prevent accidentally syncing tasks into the wrong Google account. On shared lists, it
+              also reads collaborator permissions (<code>displayName</code>,
+              <code>emailAddress</code>, <code>photoLink</code>, and role) from Google Drive solely
+              to display list members, enforce view-only access, and let you optionally assign tasks
+              (storing only the assignee&rsquo;s email in the shared list JSON, which is scrubbed on
+              task deletion). Collaborator metadata is cached locally in your browser&rsquo;s
+              <code>IndexedDB</code> and automatically removed if you leave the list or your Drive
+              access is revoked. Profile images are loaded directly from
               <code>googleusercontent.com</code> with <code>referrerPolicy="no-referrer"</code>.
             </li>
             <li>
-              Caches the short-lived (~1 hour) <code>drive.appdata</code> OAuth access token
-              locally in <code>IndexedDB</code> so your sync session survives page reloads and PWA
-              restarts. The token is automatically deleted upon expiration or when you click
-              <strong>Disconnect</strong>.
+              Caches the short-lived (~1 hour) OAuth access token locally in <code>IndexedDB</code>
+              so your sync session survives page reloads and PWA restarts. The token is
+              automatically deleted upon expiration or when you click <strong>Disconnect</strong>.
             </li>
           </ul>
-          Legal basis: GDPR Art. 6(1)(a) (consent) and Art. 6(1)(b) (user-requested
+          The list owner controls sharing and revocation of shared lists via Google Drive
+          permissions. Legal basis: GDPR Art. 6(1)(a) (consent) and Art. 6(1)(b) (user-requested
           synchronization).
         </li>
       </ul>
@@ -186,9 +198,10 @@
           rel="noopener noreferrer"
           >Google API Services User Data Policy</a
         >, including the Limited Use requirements. Taskigrafo accesses only its own hidden
-        <code>appDataFolder</code> file (<code>db.json</code>) and basic Google Drive account
-        identity (<code>drive/v3/about</code>) solely to synchronize your tasks and verify the
-        linked account on your device. Data is never sold, shared with advertisers, used to train AI
+        <code>appDataFolder</code> files, shared list files explicitly created by or opened with
+        Taskigrafo via <code>drive.file</code>, and basic Google Drive account/collaborator
+        metadata solely to synchronize your tasks, verify the linked account, and display list
+        collaborators/assignees. Data is never sold, shared with advertisers, used to train AI
         models, or sent to the operator.
       </p>
 
