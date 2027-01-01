@@ -217,8 +217,13 @@
           server access logs).
         </li>
         <li>
-          <strong>Google LLC (USA):</strong> Only if you explicitly initiate Google Drive Sync (and
-          while displaying your linked Google profile photo).
+          <strong>Google LLC (USA):</strong> Only if you explicitly initiate Google Drive Sync or
+          shared lists (and while displaying linked Google profile photos).
+        </li>
+        <li>
+          <strong>Invited collaborators:</strong> Only if you explicitly share a list via Google
+          Drive; the Google users you grant access to can view (and, for Editors, modify) the
+          tasks, notes, and assignee emails in that shared list directly via Google Drive.
         </li>
       </ul>
       <p>
@@ -229,10 +234,10 @@
       <h2>6. Retention &amp; How to Delete Your Data</h2>
       <ul>
         <li>
-          <strong>Deleted tasks (tombstones):</strong> When you delete a task, its title, notes, and
-          due date are immediately scrubbed. Only a minimal sync tombstone (ID and deletion
-          timestamp) is kept for up to 30 days to prevent offline devices from resurrecting deleted
-          tasks, after which it is automatically pruned.
+          <strong>Deleted tasks (tombstones):</strong> When you delete a task, its title, notes, due
+          date, and assignee email are immediately scrubbed. Only a minimal sync tombstone (ID and
+          deletion timestamp) is kept for up to 30 days to prevent offline devices from resurrecting
+          deleted tasks, after which it is automatically pruned.
         </li>
         <li>
           <strong>Local data:</strong> Remains in your browser until you use
@@ -242,8 +247,8 @@
           all tasks and disconnect Google Drive when finished.
         </li>
         <li>
-          <strong>Google Drive backup:</strong> You can permanently delete <code>db.json</code> from
-          Google Drive at any time via
+          <strong>Personal Google Drive backups:</strong> You can permanently delete your personal
+          backup files from Google Drive at any time via
           <strong>Settings &rarr; Danger Zone &rarr; Delete Google Drive backup</strong> (which also
           disconnects Drive so auto-sync will not re-upload your tasks). Clicking
           <strong>Disconnect</strong> revokes and deletes the cached access token and removes your
@@ -251,6 +256,13 @@
           Taskigrafo&rsquo;s access at any time in your Google Account security settings
           (<em>Third-party apps &amp; services</em>) and remove hidden app data in Google Drive
           Settings &rarr; <em>Manage apps</em>.
+        </li>
+        <li>
+          <strong>Shared lists:</strong> List owners can revoke any collaborator&rsquo;s access or
+          permanently delete a shared list file in Google Drive (<code>Taskigrafo</code> folder) or
+          from within Taskigrafo. Invited collaborators can leave a shared list at any time, which
+          immediately removes the shared list&rsquo;s local tasks and cached collaborator metadata
+          from their browser&rsquo;s <code>IndexedDB</code>.
         </li>
       </ul>
 

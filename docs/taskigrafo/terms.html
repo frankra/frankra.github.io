@@ -90,7 +90,7 @@
     <main>
       <a class="back" href="./">&larr; Back to Taskigrafo</a>
       <h1>Terms of Service</h1>
-      <p class="meta">Last updated: 2026-12-31 &middot; Taskigrafo (local-first hierarchical todo app)</p>
+      <p class="meta">Last updated: 2027-01-01 &middot; Taskigrafo (local-first hierarchical todo app)</p>
 
       <h2>1. Acceptance of Terms</h2>
       <p>
@@ -129,16 +129,40 @@
           shared or public computers, you are responsible for clearing local tasks and disconnecting
           Google Drive when finished.
         </li>
+        <li>
+          <strong>Shared lists &amp; collaborators:</strong> When you share a list via Google Drive,
+          all invited collaborators can view the list&rsquo;s tasks, notes, and assignee emails, and
+          collaborators with Editor access can modify or delete tasks. Do not place sensitive or
+          confidential information in lists shared with untrusted parties.
+        </li>
       </ul>
 
-      <h2>4. Optional Google Drive Sync</h2>
+      <h2>4. Optional Google Drive Sync &amp; Shared Lists</h2>
       <p>
-        If you choose to enable Google Drive Sync, you authorize Taskigrafo to access only its own
-        hidden application data folder (<code>drive.appdata</code>) and basic Google Drive account
-        identity to synchronize your <code>db.json</code> file across your devices. Your use of
-        Google Drive is also governed by Google&rsquo;s own Terms of Service and Privacy Policy. We
-        are not responsible for Google API outages, quota limits, or changes to Google&rsquo;s
-        services.
+        If you choose to enable Google Drive Sync, you authorize Taskigrafo to access its own hidden
+        application data folder (<code>drive.appdata</code>) for personal lists and basic Google
+        Drive account identity to synchronize your lists across devices. If you create or join an
+        optional shared list, Taskigrafo additionally requests the non-sensitive
+        <code>drive.file</code> scope (and uses the Google Picker API when joining) strictly to
+        read, write, and manage shared list files stored in a <code>Taskigrafo</code> folder in
+        Google Drive.
+      </p>
+      <ul>
+        <li>
+          <strong>Owner control:</strong> The list owner is solely responsible for inviting
+          collaborators, assigning Viewer or Editor roles, and revoking access or deleting the
+          shared file in Google Drive.
+        </li>
+        <li>
+          <strong>No operator moderation or recovery:</strong> Because Taskigrafo has no backend
+          server, the operator has no access to shared lists, cannot mediate disputes between
+          collaborators, and cannot recover tasks modified or deleted by collaborators.
+        </li>
+      </ul>
+      <p>
+        Your use of Google Drive is also governed by Google&rsquo;s own Terms of Service and Privacy
+        Policy. We are not responsible for Google API outages, quota limits, or changes to
+        Google&rsquo;s services.
       </p>
 
       <h2>5. Privacy</h2>
